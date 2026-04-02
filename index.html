@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Joshielle 💜</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #3b0066 0%, #1a0028 100%);
+    color: white;
+}
+
+/* twinkling stars background */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(0.8); }
+}
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    position: relative;
+}
+
+.name {
+    font-size: 60px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#fff,#d8b4fe,#a855f7,#fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px #d8b4fe;
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+button {
+    background: #8a2be2;
+    border: none;
+    padding: 20px 50px;
+    font-size: 24px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 30px #c77dff;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #a855f7;
+}
+
+#bts {
+    width: 120px;
+    height: 150px;
+    position: relative;
+    opacity: 0;
+    margin-top: 20px;
+}
+
+#bts:before, #bts:after {
+    content:"";
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    background:white;
+}
+
+#bts:before { left: 20px; transform: skewY(-10deg); }
+#bts:after { right: 20px; transform: skewY(10deg); }
+
+.heart {
+    position: absolute;
+    color: #c77dff;
+    font-size: 20px;
+    animation: float 3s linear forwards;
+    text-shadow: 0 0 8px #c77dff;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-600px) scale(1.8); opacity:0; }
+}
+
+#sentence {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 32px;
+    text-align: center;
+    opacity: 0;
+    max-width: 80%;
+    line-height: 1.5;
+    transition: opacity 1s;
+    text-shadow: 0 0 10px #d8b4fe, 0 0 20px #a855f7;
+}
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<script>
+for(let i=0;i<100;i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * window.innerHeight + "px";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.animationDuration = (1 + Math.random()*2) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+<div class="container">
+    <div class="name">Joshielle 💜</div>
+    <button id="startBtn">💜 Click Here 💜</button>
+    <div id="bts"></div>
+    <div id="sentence"></div>
+</div>
+
+<!-- Audio files (must be uploaded to GitHub with the same names) -->
+<audio id="magicShop" src="MagicShop.mp3" preload="auto"></audio>
+<audio id="loveYourself" src="LoveYourself.mp3" preload="auto"></audio>
+
+<script>
+const sentences = [
+    "You are enough.",
+    "You are loved more than you realize.",
+    "You are stronger than your doubts.",
+    "You are braver than your fears.",
+    "You are capable of amazing things.",
+    "Never lose sight of your goals.",
+    "Even small steps are still progress.",
+    "Your dreams matter.",
+    "Your voice matters.",
+    "Your heart matters.",
+    "You shine in ways you don’t even see.",
+    "The world is better with you in it.",
+    "Keep going. Keep dreaming. Keep believing.",
+    "💜 From Azi",
+    "“Love myself, love yourself, peace.” — RM"
+];
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    document.getElementById("startBtn").style.display = "none";
+    const btsLogo = document.getElementById("bts");
+    btsLogo.style.opacity = "1";
+
+    for(let i=0;i<50;i++){
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💜";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "80%";
+        heart.style.fontSize = (Math.random()*20+15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+
+    btsLogo.style.opacity = "0";
+
+    // Play music
+    const magicShop = document.getElementById("magicShop");
+    magicShop.volume = 0.7;
+    magicShop.play();
+
+    const sentenceDiv = document.getElementById("sentence");
+    let i = 0;
+
+    function showNextSentence(){
+        if(i >= sentences.length){
+            // fade out Magic Shop and play Love Yourself
+            let fadeAudio = setInterval(()=>{
+                if(magicShop.volume > 0.05){
+                    magicShop.volume -= 0.05;
+                } else {
+                    clearInterval(fadeAudio);
+                    magicShop.pause();
+                    const loveYourself = document.getElementById("loveYourself");
+                    loveYourself.volume = 0.7;
+                    loveYourself.play();
+                }
+            },200);
+            return;
+        }
+
+        sentenceDiv.style.opacity = 0;
+
+        setTimeout(() => {
+            sentenceDiv.textContent = sentences[i];
+            sentenceDiv.style.opacity = 1;
+
+            setTimeout(() => {
+                sentenceDiv.style.opacity = 0;
+                i++;
+                setTimeout(showNextSentence,1000);
+            }, 2500);
+
+        }, 1000);
+    }
+
+    showNextSentence();
+});
+</script>
+
+</body>
+</html>
